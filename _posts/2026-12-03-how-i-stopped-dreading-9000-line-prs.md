@@ -52,7 +52,9 @@ What I’ve traditionally tried to glean from code review:
 
 I used to have to read the code to discover these things, but no longer!
 
-    /cr https://github.com/org/project/pull/123
+```
+/cr https://github.com/org/project/pull/123
+```
 
 “Magic genie, give me everything I’ve always cared about in 50 lines instead of 9000.” 😍
 
