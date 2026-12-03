@@ -6,6 +6,10 @@ categories:
 excerpt: "The agent reads the diff. I make the calls."
 tags: [software-engineering, ai]
 comments: true
+image:
+  feature: 2026-12-03-how-i-stopped-dreading-9000-line-prs.png
+  credit: "@obie on X"
+  creditlink: https://x.com/obie
 date: 2026-12-03T00:21:05-07:00
 ---
 Alright, it’s time to make code review fun again. (Was it ever fun?) Agentic coding made it _a lot less enjoyable_ for a while. `+9000 -1984` ← not a fun diff to read. 😂 But now **I like it again**!
