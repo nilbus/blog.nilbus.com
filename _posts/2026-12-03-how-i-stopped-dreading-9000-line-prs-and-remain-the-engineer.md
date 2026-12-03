@@ -12,7 +12,7 @@ image:
   creditlink: https://x.com/obie/status/2110053432371376380
 date: 2026-12-03T00:21:05-07:00
 ---
-Alright, it’s time to make code review fun again. (Was it ever fun?) Agentic coding made reviewing _a lot less enjoyable_ for a while. `+9000 -1984` ← not a fun diff to read. 😂 But now **I like it again**!
+Alright, it’s time to make code review fun again. (Was it ever fun?) Agentic coding made reviewing _a lot less enjoyable_ for a while. `+9000 -1984` ← never a fun diff to read. 😂 But now **I like reviewing again**!
 
 **TL;DR:** Your agent should tell you the things you’ve traditionally inferred from reading code. You remain the judge of what matters and keep the mental model. Your review skill learns from your judgment calls over time.
 
@@ -151,7 +151,7 @@ In the past several weeks, I’ve reviewed 20–30 pull requests per week (vs 6.
 What this unlocks
 ---
 
-Despite the title, I rarely see multi-thousand-line PRs on my team. We have held to shipping things in smaller increments, in part, to keep code review manageable for [people who review the code line by line][linea] (must watch 😂). It’s time for us to re-explore the ideal scope and size for a single chunk of work to [explore, simplify, and ship][breathe]. Agents can handle larger chunks than we could when we wrote the code. Every slice we create in the work brings nontrivial overhead in work tracking, QA repetiton, coordination, and integrating the slices. Smaller chunks do still reduce rollout risk, ease rollback, and simplify QA, so we mustn’t swing _too_ far in the other direction. However, we _can_ ship larger things when we’ve fully explored the problem space, the results we want are well communicated, and we can verify them. Code review need not hold us back from shipping larger and faster.
+Despite the title, I rarely see multi-thousand-line PRs on my team. We have held to shipping things in smaller increments, in part, to keep code review manageable for [people who review the code line by line][linea] (must watch 😂). It’s time for us to re-explore the ideal scope and size for a single chunk of work to [explore, simplify, and ship][breathe]. Agents can handle larger chunks than we could when we wrote the code. Every slice we create in the work brings nontrivial overhead in work tracking, QA repetiton, coordination, and integrating the slices. Smaller chunks do still reduce rollout risk, ease rollback, and simplify QA, so we mustn’t swing _too_ far in the other direction. However, we _can_ ship larger things when we’ve fully explored the problem space, the results we want are well communicated, and we can verify them. Code review need not hold us back from shipping bigger and faster.
 
 [linea]: https://x.com/obie/status/2110053432371376380
 [breathe]: https://impatientprogramming.org/rules/#rule-12
