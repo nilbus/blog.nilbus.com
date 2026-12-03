@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "How I Stopped Dreading 9000-Line PRs"
+title: "How I Stopped Dreading 9000-Line PRs and Remain the Engineer"
 modified:
 categories:
 excerpt: "The agent reads the diff. I make the calls."
@@ -58,9 +58,7 @@ I used to have to read the code to discover these things, but no longer!
 
 *“Magic genie, give me everything I’ve always cared about in 50 lines instead of 9000.”* 😍
 
-- The `/cr` skill has my local agent give me these same things directly that I’ve historically had to glean from source code.
-- It researches the context of the PR by pulling up its Jira ticket, any related tech proposal, product proposal, and other documents that surface intent.
-- It highlights any deviations from stated intent for me to look into. I might know myself what was intended, or the review can ask the author to confirm.
+The `/cr` skill has my agent give me what I’ve historically had to glean from source code. It researches the PR’s context by pulling up its Jira ticket, any related tech or product proposal, and other documents that surface intent. Then it highlights any deviations from that intent for me to look into. I might know myself what was intended, or the review can ask the author to confirm.
 
 Using this info, I can evaluate whether this PR does what we want and moves things in a good direction.
 
@@ -143,10 +141,7 @@ Automated self-improvement
 
 My `/github-voice` skill is self-improving. It keeps a record (a file within the skill) of each correction I make to what it says on my behalf, in order to better represent my communication style. When the list grows, a subagent looks for recurring patterns in the feedback and updates rules based on any new pattern in one-off corrections it finds. As a guideline, it convert to rules after a pattern of 3+ repetitions, but the agent can use judgment and make changes immediately that are obviously or expliclty generally applicable.
 
-I’d like to eventually make `/cr` self-improve in the same way. This one is a little more complex, because all of these need to be considered: findings I agreed with, findings I thought not important enough to raise, and findings of my own that it missed. If it only tracks rejections, any misunderstanding of my rationale or nuance would cause it to stop bringing important things to my attention. In the meantime, I approach improvement in two ways:
-
-1. Request changes to the skill during code reviews when I notice something I don’t like.
-2. Occasionally analyze all the reviews I’ve done (e.g. in the last month) to look for patterns of review comments that I do and don’t act on. I review and approve or reject any rule changes it suggests.
+I’d like to eventually make `/cr` self-improve in the same way. This one is a little more complex, because all of these need to be considered: findings I agreed with, findings I thought not important enough to raise, and findings of my own that it missed. If it only tracks rejections, any misunderstanding of my rationale or nuance would cause it to stop bringing important things to my attention. In the meantime, I request skill changes during reviews when I notice something. I also occasionally analyze a month of reviews for patterns and approve or reject the rule changes it suggests.
 
 Personal results
 ---
