@@ -106,8 +106,8 @@ These were how I responded to each:
 
 1. We always do this by convention, and a separate bot reminds us. I asked the agent to update /cr: “don’t flag these.”
 2. I gave my agent permission and access to check the production DB via Snowflake. The largest past audience was about 260k users (only ~3 MB), so memory wouldn’t be a problem. I told it to drop this finding.
-3. I told it Windows line endings aren’t a concern here but that it’s still worth commenting. It drafted a one-click suggestion for this.
-4. I asked to make it an optional suggestion.
+3. I told it Windows line endings aren’t a concern here but that it’s still worth commenting for other blank lines. It drafted a one-click suggestion block for this.
+4. I asked to make it an optional suggestion block for this too.
 
 ✅️ I approved it with the optional suggestions.
 
