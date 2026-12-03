@@ -120,14 +120,15 @@ Both `/cr` (code review) and `/github-voice` (talk in my style) were born from m
 
 Your review skill may look different than mine, but these core attributes are working well for me:
 
-- **Analyze your review history.** Have the agent sort your past reviews into concerns you consistently raise and what you consistently don’t care about. It’ll generate suggestions you’ll need to edit less often.
-- **Discover intent.** Beyond the PR description, gather intent from the ticket and any related documents, including technical and product proposals, meeting transcripts, or planning docs. [Glean](https://www.glean.com) and [Unblocked](https://getunblocked.com/) are great at surfacing relevant context. Every review finding is measured against intent.
-- **Verify potential findings.** Before claiming an apparent problem is real, check carefully, even tracing outside the current repo, to verify the problem is real. False alarms are a nuisance.
-- **Show what the reviewer needs to make a call.** Each potential finding has a location, evidence, severity and a consequence if left unaddressed. Use annotated code when it illustrates the problem more clearly than prose. Leave out anything unworthy of the reviewer’s attention.
+- **Analyze your review history.** Have the agent sort your past reviews into concerns you consistently raise and what you consistently don’t care about, plus things you caught that the agent missed. It’ll generate suggestions you’ll need to edit less often.
+- **Discover intent.** Beyond the PR description, gather intent from the ticket and any related documents, including technical and product proposals, meeting transcripts, or planning docs. [Glean](https://www.glean.com) and [Unblocked](https://getunblocked.com/) are great at surfacing relevant context. Every review finding is measured against intent. When the PR body and code disagree, say which one matches the ticket. Don’t suggest a fix that undoes the PR’s goal.
+- **Verify potential findings.** Before claiming an apparent problem is real, check carefully. Explore beyond the PR diff into the branch and even into other repos to verify your claims. Grade severity based on expected impact. False alarms and overstated findings are a nuisance.
+- **Look for hidden regressions,** e.g. other usage of shared code and introduction of potential race conditions.
+- **Show what the reviewer needs to make a call.** Each potential finding has a location, evidence, severity and a consequence if left unaddressed. State the problem in prose and use annotated code as evidence. Show the diff you’d suggest to apply a change, so the reviewer can judge whether the added complexity is worthwhile. Leave out anything unworthy of the reviewer’s attention.
 - **Is it mine?** Others’ pull requests end in my GitHub Review comments. My own PR gets fixes that I choose to apply.
 - **Things not to flag,** like a migration that hasn’t been split into its own PR yet, because a bot already reminds the author.
 - **Human in the loop:** I choose what to comment on, how to adjust wording and whether to approve, comment or request changes.
-- **A voice skill:** rules, common phrasings, things to avoid and a log of corrections.
+- **A voice skill:** rules, common phrasings, things to avoid and a log of corrections that could recur (not one-off wording or factual fixes). Convert to rules only after 3 repetitions. Keep the agent’s research caveats out of the posted review comments—those are for the reviewer’s benefit.
 
 Use a smart model (you’ll use these skills a lot—quality and nuance matter). You can delegate extracting relevant attributes from old PR reviews to a cheaper model.
 
