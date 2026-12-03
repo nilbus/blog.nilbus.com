@@ -74,37 +74,41 @@ What does it look like?
 
 Here’s an abbreviated `/cr` report on a teammate’s PR that lets editors upload a CSV of recipients for a targeted email campaign:
 
-> **Intent:** A valid CSV replaces a draft campaign’s audience. A file with errors keeps the previous list. Once delivery starts, the list can’t be replaced and the campaign can’t be deleted. The product proposal adds that editors see valid and rejected counts plus downloadable row errors.
-> 
-> **How it works:** The importer validates the whole file in memory before writing anything: encoding, header, column counts, ID format, duplicates, and whether the IDs exist. Then it locks the campaign and deletes only unused recipients. It rolls back if any reserved or sent rows remain, and otherwise bulk-inserts the new list.
-> 
-> **Architecture:** New table `campaign_recipients`, with a unique `(campaign_id, user_id)` and `ON DELETE CASCADE` from users. Nothing cross-service, and the importer has no callers yet.
-> 
-> **Design:**
-> 
-> ```diff
->  # CampaignRecipient
-> +scope :unused                       ◀ not reserved, not sent
->  # Campaign
-> +has_many :recipients                ◀ no dependent:; before_destroy handles it
-> +before_destroy :delete_unused_recipients, prepend: true   ◀ aborts once delivery starts
->  # CampaignRecipientImporter (new)
-> +def call → Result(valid_count, rejected_count, errors)    ◀ matches what the UI needs
-> ```
-> 
-> **Design verdict:** Solid. Validation happens before any write, the swap is atomic, and the delete guard lives on the model, so every destroy path gets it.
-> 
-> **1 🔴 The migration ships in this PR, but it has to run first — Worth addressing.** No separate migration PR has been extracted. If the code deploys first, deleting any campaign returns a 500 until the migration runs.
-> 
-> **2 🟡 The import runs in one transaction. How big can an audience get? — Your call.** A planning doc says a past campaign upload blew past the old tool’s 50 MB limit and ran out of memory. If left unaddressed, a large upload could time out while holding the campaign lock.
-> 
-> **3 🟡 A blank line rejects the whole file — Your call.** `CSV.new("user_id\n1\n2\n\n")` ends with `[]`, which fails the column-count check. Windows line endings do the same. If left unaddressed, editors get a confusing error on a valid file.
-> 
-> **4 ⚪️ The spec says it "archives a CSV recipient" — Might not matter.** The user is archived, and the cascade deletes the recipient row. If left unaddressed, the next reader could be misled about what account deletion does.
+---
 
-These were how I responded to each:
+**Intent:** A valid CSV replaces a draft campaign’s audience. A file with errors keeps the previous list. Once delivery starts, the list can’t be replaced and the campaign can’t be deleted. The product proposal adds that editors see valid and rejected counts plus downloadable row errors.
 
-1. We always do this by convention, and a separate bot reminds us. I asked the agent to update /cr: “don’t flag these.”
+**How it works:** The importer validates the whole file in memory before writing anything: encoding, header, column counts, ID format, duplicates, and whether the IDs exist. Then it locks the campaign and deletes only unused recipients. It rolls back if any reserved or sent rows remain, and otherwise bulk-inserts the new list.
+
+**Architecture:** New table `campaign_recipients`, with a unique `(campaign_id, user_id)` and `ON DELETE CASCADE` from users. Nothing cross-service, and the importer has no callers yet.
+
+**Design:**
+
+```diff
+ # CampaignRecipient
++scope :unused                       ◀ not reserved, not sent
+ # Campaign
++has_many :recipients                ◀ no dependent:; before_destroy handles it
++before_destroy :delete_unused_recipients, prepend: true   ◀ aborts once delivery starts
+ # CampaignRecipientImporter (new)
++def call → Result(valid_count, rejected_count, errors)    ◀ matches what the UI needs
+```
+
+**Design verdict:** Solid. Validation happens before any write, the swap is atomic, and the delete guard lives on the model, so every destroy path gets it.
+
+**1 🔴 The migration ships in this PR, but it has to run first — Worth addressing.** No separate migration PR has been extracted. If the code deploys first, deleting any campaign returns a 500 until the migration runs.
+
+**2 🟡 The import runs in one transaction. How big can an audience get? — Your call.** A planning doc says a past campaign upload blew past the old tool’s 50 MB limit and ran out of memory. If left unaddressed, a large upload could time out while holding the campaign lock.
+
+**3 🟡 A blank line rejects the whole file — Your call.** `CSV.new("user_id\n1\n2\n\n")` ends with `[]`, which fails the column-count check. Windows line endings do the same. If left unaddressed, editors get a confusing error on a valid file.
+
+**4 ⚪️ The spec says it "archives a CSV recipient" — Might not matter.** The user is archived, and the cascade deletes the recipient row. If left unaddressed, the next reader could be misled about what account deletion does.
+
+---
+
+How I responded to each:
+
+1. I asked the agent to update /cr not to flag these, becuase we always do this by convention and a separate PR bot posts a reminder.
 2. I gave my agent permission and access to check the production DB via Snowflake. The largest past audience was about 260k users (only ~3 MB), so memory wouldn’t be a problem. I told it to drop this finding.
 3. I told it Windows line endings aren’t a concern here but that it’s still worth commenting for other blank lines. It drafted a one-click suggestion block for this.
 4. I asked to make it an optional suggestion block for this too.
